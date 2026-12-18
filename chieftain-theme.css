@@ -1,0 +1,196 @@
+/* ============================================================
+   CHIEFTIAN TikTok Guild — Modern Neon Theme
+   Overrides the original Grail Talent styling
+   ============================================================ */
+
+:root{
+  --ch-cyan:#4de3ff;
+  --ch-cyan-deep:#22b8d6;
+  --ch-pink:#ff3d8b;
+  --ch-purple:#a855f7;
+  --ch-bg:#08080f;
+  --ch-panel:#101018;
+  --ch-panel-2:#151522;
+  --ch-text:#eef0f7;
+  --ch-muted:#9a9cb2;
+  --ch-line:rgba(255,255,255,.11);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ch-bg) !important;
+  color:var(--ch-text) !important;
+  font-feature-settings:"ss01" on;
+}
+
+/* subtle ambient glow behind the whole page */
+.bg-gray-100.w-screen{
+  background:
+    radial-gradient(900px 500px at 12% -5%,rgba(77,227,255,.10),transparent 60%),
+    radial-gradient(800px 500px at 92% 8%,rgba(255,61,139,.10),transparent 60%),
+    radial-gradient(700px 600px at 50% 100%,rgba(168,85,247,.08),transparent 60%),
+    var(--ch-bg) !important;
+}
+
+.max-w-\[1920px\].bg-white{
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+/* ---------- surfaces ---------- */
+.bg-white{background-color:var(--ch-panel) !important}
+.bg-gray-100{background-color:var(--ch-bg) !important}
+.bg-gray-200{background-color:var(--ch-panel-2) !important}
+.bg-black{background-color:#05050a !important}
+.hover\:bg-gray-200:hover{background-color:#202033 !important}
+.hover\:bg-white:hover{background-color:#1c1c2a !important}
+
+/* blue section bands become deep glass panels with a hairline glow */
+.bg-blue-100,.lg\:bg-blue-100{
+  background:
+    linear-gradient(135deg,rgba(77,227,255,.06),rgba(255,61,139,.05)),
+    var(--ch-panel) !important;
+  border-top:1px solid var(--ch-line);
+  border-bottom:1px solid var(--ch-line);
+}
+.bg-blue-300{background-color:#1a1a2b !important}
+
+/* ---------- text ---------- */
+.text-foreground{color:var(--ch-text) !important}
+.text-black{color:#f6f7fb !important}
+.text-white{color:#ffffff !important}
+.text-gray-300{color:#c9cbda !important}
+.text-gray-400{color:var(--ch-muted) !important}
+.text-gray-500{color:#898ba1 !important}
+.text-gray-600{color:#7d7f95 !important}
+.text-blue-800{color:var(--ch-cyan) !important}
+.text-blue-500{color:var(--ch-cyan) !important}
+
+.hover\:text-blue-600:hover{color:var(--ch-pink) !important}
+.hover\:text-white:hover{color:#fff !important}
+.placeholder\:text-gray-400::placeholder{color:#6e7086 !important;opacity:1}
+.disabled\:text-gray-400{color:#66687e !important}
+.disabled\:bg-gray-200{background-color:#1a1a28 !important}
+
+/* headings get an elegant gradient */
+h1,h2,h3{
+  letter-spacing:-.02em;
+}
+h1{
+  background:linear-gradient(100deg,#ffffff 0%,#9ceaff 45%,#ff8ec4 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent !important;
+}
+
+/* ---------- borders ---------- */
+.border-gray-200,.lg\:border-gray-200{border-color:var(--ch-line) !important}
+.border-gray-300,.max-lg\:border-gray-400{border-color:rgba(255,255,255,.16) !important}
+.border-gray-400{border-color:rgba(255,255,255,.2) !important}
+
+/* ---------- buttons ---------- */
+.bg-blue-500{
+  background-image:linear-gradient(100deg,var(--ch-cyan),var(--ch-purple) 55%,var(--ch-pink)) !important;
+  background-color:transparent !important;
+  color:#06121a !important;
+  font-weight:600 !important;
+  box-shadow:0 6px 26px rgba(77,227,255,.24),0 6px 26px rgba(255,61,139,.18) !important;
+}
+.hover\:bg-blue-600:hover{
+  background-image:linear-gradient(100deg,#7ceaff,var(--ch-purple) 55%,#ff5ea0) !important;
+  box-shadow:0 8px 34px rgba(77,227,255,.38),0 8px 34px rgba(255,61,139,.3) !important;
+  transform:translateY(-1px);
+}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.active\:bg-black:active{background-color:#22b8d6 !important}
+.active\:text-white:active{color:#04121a !important}
+
+/* ---------- media cards ---------- */
+.rounded-16 img,.rounded-2xl img{transition:transform .5s ease,filter .5s ease}
+img:hover{filter:saturate(1.12)}
+.w-318.rounded-16,.rounded-16.overflow-hidden{
+  box-shadow:0 10px 40px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+/* logo wordmark */
+.chief-wordmark{
+  font-weight:800;
+  letter-spacing:.14em;
+  font-size:20px;
+  line-height:1;
+  background:linear-gradient(100deg,var(--ch-cyan),#fff 50%,var(--ch-pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  white-space:nowrap;
+}
+.chief-wordmark.light{
+  background:linear-gradient(100deg,var(--ch-cyan),#fff 55%,#ff9bcd);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.chief-logo-img{height:40px;width:40px;object-fit:contain;border-radius:50%;flex-shrink:0}
+.chief-logo-img.footer{height:44px;width:44px}
+
+/* section eyebrow labels (Our mission etc.) get a neon accent */
+.text-gray-400.text-20,.text-gray-400.text-24{color:var(--ch-cyan) !important;letter-spacing:.04em}
+
+/* form fields */
+input,textarea{
+  background-color:var(--ch-panel-2) !important;
+  border-color:var(--ch-line) !important;
+  color:var(--ch-text) !important;
+}
+input:focus,textarea:focus{
+  border-color:var(--ch-cyan) !important;
+  outline:none !important;
+  box-shadow:0 0 0 3px rgba(77,227,255,.15) !important;
+}
+
+/* scrollbars */
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+
+/* fade-out gradients that used to fade to white now fade to the dark panel */
+.bg-gradient-to-t.from-blue-100{
+  background-image:linear-gradient(to top,var(--ch-panel) 0%,transparent 100%) !important;
+}
+
+/* partner / press logos: render as soft white marks on dark background */
+img[src^="logos/"],img[src^="/logos/"]{
+  filter:brightness(0) invert(1);
+  opacity:.72;
+  transition:opacity .2s ease,filter .2s ease;
+}
+img[src^="logos/"]:hover{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 8px rgba(77,227,255,.5))}
+/* white logo variants stay white */
+img[src^="logos-white/"],img[src^="/logos-white/"]{filter:none;opacity:.85}
+
+/* selection */
+::selection{background:rgba(77,227,255,.3);color:#fff}
+
+/* 首页团队轮播：统一图片比例（4:5 居中裁剪），其余页面方形头像不受影响 */
+img[src^="team/"][src$=".jpg"]:not([src$="-square.jpg"]){
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:318 / 397 !important;
+  object-fit:cover !important;
+  object-position:center top !important;
+}
+
+/* 达人页照片墙：从第一帧就隐藏，避免替换前闪现原图（trim.js 会在原位插入卡片） */
+div:has(> div > img[src*="talent-hero-"]):has(.overflow-x-scroll),
+div.overflow-x-scroll:has(img[src*="talent-hero-"]),
+div.overflow-x-scroll:has(img[src*="social-grid-"]),
+div.swiper:has(img[src*="trending-talent/"]),
+div.swiper:has(img[src*="team/"][src$="-square.jpg"]){
+  display:none !important;
+}
+/* 但卡片区域本身要显示 */
+[data-trim-grid]{display:grid !important;}
+
+/* brands页：从第一帧隐藏视频，只显示静态图片（trim.js 会插入 poster 图） */
+video[src*="brands-hero-"]{display:none !important;}
