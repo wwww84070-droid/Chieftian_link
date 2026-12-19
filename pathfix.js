@@ -67,8 +67,23 @@
     }
   }
 
+  // Next.js RSC 里自带的 /icon?xxx 图标 hydration 后会渲染成 <link rel=icon>，
+  // 与我方 favicon 冲突，浏览器可能选它导致显示默认灰球。统一改成本站图标。
+  function fixFavicon(){
+    var links = document.querySelectorAll('link[rel~="icon"]');
+    for (var i=0;i<links.length;i++){
+      var l = links[i];
+      var h = l.getAttribute('href') || '';
+      if (h.charAt(0)==='/' || /\/icon\?/.test(h)){
+        l.setAttribute('href','site-icon-2026.ico');
+        l.setAttribute('type','image/x-icon');
+        l.setAttribute('sizes','any');
+      }
+    }
+  }
+
   function fix(root){ fixMedia(root); fixLinks(root); fixJobsLink(root); }
-  function run(){ fix(document); fixFooterLogo(); }
+  function run(){ fix(document); fixFooterLogo(); fixFavicon(); }
 
   // Next.js 的 <Link> 会拦截点击走内部路由 /xxx（file:// 下会 404）。
   // 在捕获阶段接管站内链接点击，直接用相对文件地址跳转，绕过客户端路由。
@@ -100,8 +115,9 @@
             if (added[j].nodeType===1) fix(added[j]);
           }
         }
-        if (m.type==='attributes' && m.target && m.target.nodeType===1) fix(m.target);
+        if (m.type==='attributes' && m.target && m.target.nodeType===1){ fix(m.target); fixFavicon(); }
       }
+      fixFavicon();
     });
     mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','href']});
   }catch(e){}
