@@ -82,8 +82,24 @@
     }
   }
 
+  // 版权信息：把 CHIEFTIAN 的公司名替换为法定名称
+  var COPYRIGHT_NEW = '© 2026 酋长（青岛）国际贸易有限公司. All Rights Reserved.';
+  function fixCopyright(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())){
+      var t = node.nodeValue;
+      if (!t || (t.indexOf('2026 CHIEFTIAN') < 0 && t.indexOf('2024 CHIEFTIAN') < 0)) continue;
+      if (t.indexOf('All Rights Reserved') >= 0){
+        node.nodeValue = COPYRIGHT_NEW;
+      } else {
+        node.nodeValue = '© 2026 酋长（青岛）国际贸易有限公司';
+      }
+    }
+  }
+
   function fix(root){ fixMedia(root); fixLinks(root); fixJobsLink(root); }
-  function run(){ fix(document); fixFooterLogo(); fixFavicon(); }
+  function run(){ fix(document); fixFooterLogo(); fixFavicon(); fixCopyright(); }
 
   // Next.js 的 <Link> 会拦截点击走内部路由 /xxx（file:// 下会 404）。
   // 在捕获阶段接管站内链接点击，直接用相对文件地址跳转，绕过客户端路由。
@@ -118,6 +134,7 @@
         if (m.type==='attributes' && m.target && m.target.nodeType===1){ fix(m.target); fixFavicon(); }
       }
       fixFavicon();
+      fixCopyright();
     });
     mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','href']});
   }catch(e){}
